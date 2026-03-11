@@ -1,0 +1,194 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: linear-gradient(to bottom, #87CEEB, #5F9EA0);
+    color: #222;
+    line-height: 1.6;
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/*-- for animation background-- */
+.particles {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+    overflow: hidden;
+}
+
+.particles span {
+    position: absolute;
+    background: rgba(255, 100, 100, 0.4);
+    border-radius: 50%;
+    box-shadow: 0 0 30px rgba(255, 80, 80, 0.5);
+    animation: rise linear infinite;
+    opacity: 0;
+}
+
+/* 10 particles – different sizes, speeds, horizontal drift */
+.particles span:nth-child(1)  { width: 60px;  height: 60px;  left: 10%; animation-duration: 28s; animation-delay: -5s; }
+.particles span:nth-child(2)  { width: 40px;  height: 40px;  left: 20%; animation-duration: 35s; animation-delay: -12s; }
+.particles span:nth-child(3)  { width: 80px;  height: 80px;  left: 30%; animation-duration: 22s; animation-delay: -8s; }
+.particles span:nth-child(4)  { width: 35px;  height: 35px;  left: 40%; animation-duration: 40s; animation-delay: -20s; }
+.particles span:nth-child(5)  { width: 70px;  height: 70px;  left: 50%; animation-duration: 30s; animation-delay: -3s; }
+.particles span:nth-child(6)  { width: 50px;  height: 50px;  left: 60%; animation-duration: 25s; animation-delay: -15s; }
+.particles span:nth-child(7)  { width: 90px;  height: 90px;  left: 70%; animation-duration: 32s; animation-delay: -10s; }
+.particles span:nth-child(8)  { width: 45px;  height: 45px;  left: 80%; animation-duration: 38s; animation-delay: -18s; }
+.particles span:nth-child(9)  { width: 55px;  height: 55px;  left: 85%; animation-duration: 26s; animation-delay: -6s; }
+.particles span:nth-child(10) { width: 30px;  height: 30px;  left: 15%; animation-duration: 45s; animation-delay: -25s; }
+
+@keyframes rise {
+    0%   { bottom: -100px; opacity: 0; transform: translateX(0); }
+    10%  { opacity: 0.7; }
+    50%  { opacity: 0.9; transform: translateX(40px); }
+    90%  { opacity: 0.6; }
+    100% { bottom: 110vh; opacity: 0; transform: translateX(80px); }
+}
+
+/* Navigation */
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.5rem;
+    padding: 1.2rem 1rem;
+    background: rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(8px);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+nav a {
+    color: #111;
+    text-decoration: none;
+    font-size: 1.1rem;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #e30d49;
+}
+
+/* Center class selector */
+.center {
+    min-height: 80vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 2rem 1rem;
+}
+
+.profile-img {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 5px solid white;
+    box-shadow: 0 0 35px rgba(227, 13, 73, 0.5);
+    margin-bottom: 1.5rem;
+}
+
+h1 { font-size: 2.6rem; color: #000; margin-bottom: 0.6rem }
+h2 { font-size: 2rem;   color: #111; margin: 2.5rem 0 1rem}
+h3 { font-size: 1.6rem; color: #222; margin: 1.8rem 0 0.8rem;}
+
+p {
+    max-width: 780px;
+    font-size: 1.1rem;
+    color: #333;
+    margin: 0 auto 1.2rem;
+}
+
+/* Social icons(class selector) */
+.social-icons {
+    margin-top: 1.8rem;
+    display: flex;
+    gap: 1.2rem;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.social-icons a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    background: rgba(255,255,255,0.35);
+    color: #222;
+    font-size: 1.5rem;
+    border-radius: 50%;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.social-icons a:hover {
+    background: #222;
+    color: white;
+    transform: scale(1.1);
+}
+
+/* Gallery fpr multiple images */
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+    padding: 2.5rem 1rem;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.gallery img {
+    width: 100%;
+    height: 420px;
+    object-fit: cover;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+    transition: 0.4s;
+}
+
+.gallery img:hover {
+    transform: scale(1.04);
+}
+
+/* Cards for box information*/
+.box-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    padding: 2.5rem 1rem;
+    max-width: 1500px;
+    margin: 0 auto;
+}
+
+.box {
+    background: rgba(212, 244, 168, 0.85);
+    padding: 1.8rem;
+    border-radius: 14px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+    transition: 0.3s;
+}
+
+.box:hover {
+    transform: translateY(-8px);
+}
+
+/* Mobile adjustments is if we open in mobile*/
+@media (max-width: 600px) {
+    nav { gap: 1rem; padding: 1rem 0.8rem; }
+    nav a { font-size: 1rem; }
+    h1 { font-size: 2.1rem; }
+    .profile-img { width: 140px; height: 140px; }
+    .gallery img { height: 240px; }
+}
